@@ -87,22 +87,22 @@
     <section id="creating-cards">
       <h2>Creating your own cards</h2>
       <h3>Types of cards</h3>
-      <p>You can mix different kinds of cards in one set.</p>
+      <p>You can mix different types of cards in one set.</p>
       <ul>
-        <li><strong>Discussion:</strong> A question or conversation starter with no right answer, such as “What's the best trip you've ever taken?” Cards remembers which prompts you've asked.</li>
-        <li><strong>Study and trivia:</strong> A question on the front, with an answer and optionally an explanation on the back. You can flip the card and record whether you got it right.</li>
-        <li><strong>Visual:</strong> A picture, with or without text, on either side of the card. For example, show a photograph of an animal on the front and its name on the back. Visual cards can be discussion prompts or questions with answers.</li>
+        <li><strong>Discussion:</strong> Conversation starters with no right or wrong answer. Cards tracks which questions you've asked.</li>
+        <li><strong>Study and trivia:</strong> A question on the front and an answer on the back, with room for an explanation. You can track which answers you get right.</li>
+        <li><strong>Visual:</strong> Cards with pictures on either side, such as a picture of an animal on the front and its name on the back.</li>
       </ul>
-      <p>You can create text-only sets in the app. To make a set with pictures, use the card-set format and import it from GitHub.</p>
+      <p>You can make text-only sets directly in the app. Sets with pictures are added from GitHub.</p>
 
       <h3 id="paste-cards">Create a set by pasting text</h3>
-      <p>Tap <strong>+</strong>, then <strong>Make my own set</strong> and <strong>Paste cards</strong>. Write one card per line, using the vertical bar (<code>|</code>) to separate fields:</p>
+      <p>Tap <strong>+</strong>, choose <strong>Make my own set</strong>, then <strong>Paste cards</strong>. Write one card per line. Use a vertical bar (<code>|</code>) to separate a question from its answer and explanation:</p>
       <ul>
         <li><strong>Discussion:</strong> <code>Question</code></li>
         <li><strong>Study or trivia:</strong> <code>Question | Answer</code></li>
-        <li><strong>With explanation:</strong> <code>Question | Answer | Explanation</code></li>
+        <li><strong>With an explanation:</strong> <code>Question | Answer | Explanation</code></li>
       </ul>
-      <p>To group your cards, put a category name on its own line, starting with <code>#</code>. Every card below that heading belongs to the category until the next heading. Cards before the first heading are uncategorized.</p>
+      <p>To group cards by category, put a heading starting with <code>#</code> on its own line, such as <code># Geography</code>. It applies to all cards below it until the next heading.</p>
       <h4>Try a sample list</h4>
       <p>Copy these four cards into the app, review the preview and give the set a name.</p>
       <div class="example">
@@ -118,61 +118,56 @@ What is the largest ocean? | Pacific Ocean | It covers more than 30% of Earth's 
 What's the best trip you've ever taken?
 What skill would you love to learn?</pre>
       </div>
-      <h4>Formatting rules</h4>
+      <h4>Formatting tips</h4>
       <ul>
-        <li>Keep each card on one line. Leave out numbering, bullets, surrounding quotation marks and table headers. Blank lines are ignored.</li>
-        <li>Use no pipe for a discussion prompt, one for a question and answer, and two if you include an explanation. If you don't have an explanation, leave out the second pipe.</li>
-        <li>Use <code>\|</code> for a literal pipe and <code>\\</code> for a literal backslash in any field.</li>
-        <li>Put text between pairs of asterisks, such as <code>**important**</code>, to display it in bold.</li>
+        <li>Keep each card on a single line. Skip numbering, bullets and tables. Blank lines are fine.</li>
+        <li>Only add a pipe if it is followed by an answer or explanation.</li>
+        <li>To include a pipe or backslash in the card text, write <code>\|</code> or <code>\\</code> respectively.</li>
+        <li>To make text bold, put it between two asterisks on each side: <code>**important**</code>.</li>
       </ul>
-      <p>On most iPhone keyboards, you can find the pipe by tapping <strong>123</strong>, then <strong>#+=</strong>.</p>
-      <h4>Use an AI assistant</h4>
-      <p>Choose <strong>How to add cards</strong>, then <strong>Copy instructions</strong>. Paste the instructions into your AI assistant and tell it the topic, audience and number of cards you want. Check the questions, answers and explanations before using the set. Copy only the card lines and category headings, without any surrounding code fences or commentary.</p>
+      <p>On most iPhone keyboards, the pipe is under <strong>123</strong>, then <strong>#+=</strong>.</p>
 
-      <h3 id="import-format">Create a set using the card-set format</h3>
-      <p>For sets with pictures or more control over the content and metadata, use the structured JSON card-set format. Unlike the paste format, a set file contains the set's title, identity, version and an ordered list of cards, each with its own ID and front and optional back.</p>
-      <h4>Import a text-only JSON file</h4>
-      <p>Save a valid set manifest as <code>set.json</code> or another <code>.json</code> file in Files, then tap <strong>+</strong> and choose <strong>From a file</strong>. Here is a minimal example with one study card:</p>
+      <h3 id="ai-assistant">Use an AI assistant</h3>
+      <p>Here's a way to tell your AI assistant how to prepare a set of cards. Copy the instructions below into ChatGPT, Claude or another AI assistant, fill in your topic, number of cards and categories at the bottom, and send the request.</p>
       <div class="example">
-        <pre id="json-example">{
-  "schemaVersion": 1,
-  "id": "3e5f94ab-c09c-4c0d-9185-d5e6aa4b9a53",
-  "contentVersion": 1,
-  "title": "Geography practice",
-  "cards": [
-    {
-      "id": "capital-france",
-      "assessable": true,
-      "front": [
-        {"type": "text", "text": "What is the capital of France?"}
-      ],
-      "back": [
-        {"type": "text", "text": "Paris."}
-      ]
-    }
-  ]
-}</pre>
-      </div>
-      <p>Generate a new lowercase UUID for each new set, keep <code>schemaVersion</code> at 1 and start <code>contentVersion</code> at 1. Each card needs a unique ID within the set. Use <code>"assessable": true</code> with a nonempty back for questions with answers; for discussion prompts, use <code>"assessable": false</code> and omit the back. Include any explanation in the back's text blocks. The format also supports categories and additional metadata.</p>
+        <div class="example-toolbar">
+          <button id="copy-ai-instructions" type="button" hidden>Copy AI instructions</button>
+          <span id="copy-ai-status" role="status"></span>
+        </div>
+        <pre id="ai-instructions">Write flashcards I can paste into an app. Follow this format exactly.
 
-      <h4>Import from GitHub</h4>
-      <p>To publish a set with pictures, or to make sets available for others to import and update, create a public GitHub repository. A single set can have this structure:</p>
-      <div class="example">
-        <pre>set.json
-assets/
-  animal.jpg</pre>
+FORMAT
+- One card per line.
+- question | answer
+- question | answer | explanation (the explanation is optional)
+- For a conversation prompt with no right answer, write only the prompt, with no pipe.
+- To group cards, put a category on its own line starting with #. It applies to the cards below it.
+
+RULES
+- No numbering, bullets, quotation marks wrapped around a line, tables or header row. Quotation marks inside text are fine.
+- No tabs and no line breaks inside a card.
+- Write a pipe inside the text as \| and a backslash as \\.
+- Never leave an answer or explanation empty after a pipe.
+- Keep answers and explanations concise. Don't repeat questions.
+- Include only confident, verifiable facts. Leave out disputed or uncertain claims. Give a date or period for anything that can change over time.
+- Put only headings and cards in a single code block. Below the block, list anything I should fact-check.
+
+EXAMPLE
+# Geography
+What is the capital of Peru? | Lima
+What is the capital of Iceland? | Reykjavík | It is the world's northernmost capital of a sovereign state.
+
+# Getting to know you
+What's the best trip you've taken?
+What hobby would you pursue if you had more free time?
+
+MY REQUEST
+Topic:
+Number of cards:
+Categories (or "you choose"):</pre>
       </div>
-      <p>In the manifest, reference the picture with an image block using its relative path, such as <code>assets/animal.jpg</code>, and provide alt text and appropriate image credits (creator, license, source and any modifications). Include the picture file in the repository. For an image-only front, also provide a card title for the card list. To publish multiple sets in one repository, use a root <code>catalog.json</code> that lists the set manifests. When updating a published set, preserve the set ID and the IDs of cards whose meaning stays the same, and increase <code>contentVersion</code>.</p>
-      <p>In Cards, tap <strong>+</strong>, choose <strong>From GitHub</strong> and paste the public repository URL (not the URL of an individual file). You can see how a real visual set is organized in the <a href="https://github.com/mcleodm3/flashcard-sets/tree/main/sets/animals">Name That Animal set</a>.</p>
-      <h4>Format documentation and tools</h4>
-      <p>The following GitHub documents define the format, with examples, image requirements and validation rules. They can also be given to an AI assistant to generate a compatible set.</p>
-      <ul>
-        <li><a href="https://github.com/mcleodm3/flashcard-sets/blob/main/CONTENT_STANDARD.md">Card-set content standard</a>: Complete draft specification for manifests, card content, images and catalogs.</li>
-        <li><a href="https://github.com/mcleodm3/flashcard-sets/blob/main/AUTHORING_GUIDE.md">Authoring guide</a>: How to create, validate, publish and update sets.</li>
-        <li><a href="https://github.com/mcleodm3/flashcard-sets/blob/main/set.schema.json">Set JSON schema</a> and <a href="https://github.com/mcleodm3/flashcard-sets/blob/main/catalog.schema.json">catalog JSON schema</a>: Machine-readable validation rules.</li>
-        <li><a href="https://github.com/mcleodm3/flashcard-sets">Sample sets and validators</a>: Working examples and reference validation tools.</li>
-      </ul>
-      <p>The standard also describes planned features. This version of Cards imports text-only JSON files from Files; sets with pictures must be imported from GitHub. ZIP and .cardset packages are not supported.</p>
+      <p>Review the cards and check the facts, then copy the list of cards and category headings into Cards. You can also find these instructions in the app under <strong>How to add cards</strong>.</p>
+      <p>If you'd like to share your set on GitHub or include pictures, ask your AI assistant to prepare the files using the <a href="https://github.com/mcleodm3/flashcard-sets/blob/main/AUTHORING_GUIDE.md">authoring guide</a> and <a href="https://github.com/mcleodm3/flashcard-sets/blob/main/CONTENT_STANDARD.md">card-set format documentation</a>. You can also give it the <a href="https://github.com/mcleodm3/flashcard-sets">sample sets repository</a> for examples. GitHub sets use a different file format from the pasted list. Only publish content you intend to make public.</p>
     </section>
 
     <section id="adding-and-sharing">
@@ -249,19 +244,23 @@ assets/
   </footer>
   <script>
     (() => {
-      const button = document.getElementById('copy-example');
-      const example = document.getElementById('card-example');
-      const status = document.getElementById('copy-status');
       if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-      button.hidden = false;
-      button.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(example.textContent);
-          status.textContent = 'Copied.';
-        } catch {
-          status.textContent = 'Select and copy the example text manually.';
-        }
-      });
+      function enableCopy(buttonId, textId, statusId) {
+        const button = document.getElementById(buttonId);
+        const content = document.getElementById(textId);
+        const status = document.getElementById(statusId);
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(content.textContent);
+            status.textContent = 'Copied.';
+          } catch {
+            status.textContent = 'Select and copy the text manually.';
+          }
+        });
+      }
+      enableCopy('copy-example', 'card-example', 'copy-status');
+      enableCopy('copy-ai-instructions', 'ai-instructions', 'copy-ai-status');
     })();
   </script>
 </body>
