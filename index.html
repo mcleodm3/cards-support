@@ -51,7 +51,7 @@
         <li><strong>Conversation prompts</strong> have no right or wrong answer.</li>
         <li><strong>Cards with answers</strong> can be flipped to reveal an answer and, when provided, an explanation.</li>
       </ul>
-      <p>Both types of card can include pictures, such as an animal you are trying to identify. You can start with a sample set, make your own, or import one from GitHub or a file.</p>
+      <p>Cards in published sets can include pictures, such as an animal you are trying to identify. Sets you make in the app are text only. You can start with a sample set, make your own, or import one from GitHub or a file. Cards is for iPhone and needs iOS 27 or later.</p>
     </section>
 
     <section id="working-through-a-set">
@@ -63,12 +63,12 @@
         <li><strong>Next session</strong> lets you choose the categories, limit the number of cards, or revisit questions you previously answered incorrectly.</li>
       </ul>
       <p>Your progress is saved as you go. Choose <strong>Resume</strong> to continue an unfinished session. Conversation prompts keep track of which questions you have asked without assigning a score.</p>
-      <p>If there is a card you don't want in future sessions, use the exclusion controls in the card list. Excluded cards remain in the set and can be included again later.</p>
+      <p>If there is a card you don't want in future sessions, choose <strong>Exclude this card</strong> from the <strong>⋯</strong> menu, or use the exclusion controls in the card list. Excluded cards remain in the set and can be included again later.</p>
     </section>
 
     <section id="gestures">
       <h2>Card gestures and controls</h2>
-      <p>Tap a card to flip it when it has a back. Use swipes to record a result or move on.</p>
+      <p>Tap a card to flip it when it has a back. Use swipes to record a result or move on. If you turn off <strong>Score answers</strong> for a session, cards with answers swipe like prompts.</p>
       <table>
         <caption class="sr-only">Swipe actions by card type</caption>
         <thead>
@@ -81,7 +81,7 @@
           <tr><th scope="row">Down</th><td>Save for later</td><td>Save for later</td></tr>
         </tbody>
       </table>
-      <p>Use <strong>Undo</strong> to take back your last swipe. The actions are also available from the <strong>⋯</strong> menu. If you prefer tapping to swiping, turn on <strong>Show action buttons</strong> in Settings.</p>
+      <p><strong>Save for later</strong> moves the card to the end of the current session. Use <strong>Undo</strong> to take back your last swipe. The actions are also available from the <strong>⋯</strong> menu. If you prefer tapping to swiping, turn on <strong>Show action buttons</strong> in Settings.</p>
     </section>
 
     <section id="creating-cards">
@@ -122,12 +122,12 @@ What skill would you love to learn?</pre>
       <ul>
         <li><strong>Sample sets:</strong> Choose sets from the app's collection.</li>
         <li><strong>From GitHub:</strong> Paste the URL of a public repository containing compatible card sets. The <a href="https://github.com/mcleodm3/flashcard-sets">sample sets repository</a> includes examples and authoring instructions.</li>
-        <li><strong>From a file:</strong> Open a compatible card-set file or ZIP package from Files.</li>
+        <li><strong>From a file:</strong> Open a compatible <code>.json</code> card-set file from Files. Files must be text only; sets with pictures can be added only from GitHub.</li>
       </ul>
       <h3>Updating a set</h3>
       <p>Sets imported from GitHub can be checked for updates manually or automatically. Each set has its own version, so changes to one set don't require updating the others.</p>
       <h3>Sharing a set</h3>
-      <p>Share a set as a file for someone else to import. The file contains the cards and their required images, but not your personal session history.</p>
+      <p>You can share a text-only set as a file for someone else to import. The file contains the cards, but not your personal session history. Sets with pictures can't be shared as files. For a set from GitHub, you can also share a link.</p>
     </section>
 
     <section id="backup">
@@ -135,7 +135,7 @@ What skill would you love to learn?</pre>
       <p>Cards does not currently sync between devices. Use a backup to move your library to another device or keep a copy of your progress.</p>
       <ol class="steps">
         <li>On the original device, open Settings and choose <strong>Make backup</strong>.</li>
-        <li>Save the backup somewhere you can access from the other device, such as Files.</li>
+        <li>Choose <strong>Save or share backup</strong> and save it somewhere you can access from the other device, such as Files.</li>
         <li>On the other device, open Cards and choose <strong>Restore from backup</strong>.</li>
       </ol>
       <aside class="notice" aria-label="Important backup information">
@@ -152,11 +152,11 @@ What skill would you love to learn?</pre>
         </details>
         <details>
           <summary>Why won't a set from GitHub or a file import?</summary>
-          <p>Check that the repository is public, the link is a repository URL, and its manifests and image files follow the <a href="https://github.com/mcleodm3/flashcard-sets/blob/main/CONTENT_STANDARD.md">card-set format</a>. If the set contains images, a local file import needs the accompanying assets. A missing, oversized or unsupported file can prevent an import.</p>
+          <p>Check that the repository is public, the link is a repository URL, and its files follow the <a href="https://github.com/mcleodm3/flashcard-sets/blob/main/CONTENT_STANDARD.md">card-set format</a>. A set with pictures can't be imported from a file; add it from GitHub. A missing, oversized or unsupported file can also prevent an import, as can an older version of a set you already have.</p>
         </details>
         <details>
           <summary>Why aren't changes to a published set appearing?</summary>
-          <p>Check that the publisher has increased the set's content version and that the updated set is still available at its source. Request an update from the imported set. Personal sets created in the app do not have a GitHub source.</p>
+          <p>Check that the publisher has increased the set's content version and that the updated set is still available at its source. Request an update from the imported set. An unfinished session keeps the old cards; start a new session to see the changes. Personal sets created in the app do not have a GitHub source.</p>
         </details>
         <details>
           <summary>Can I revisit questions I got wrong?</summary>
@@ -164,7 +164,7 @@ What skill would you love to learn?</pre>
         </details>
         <details>
           <summary>Can I hide cards or start over?</summary>
-          <p>Use the exclusion controls in the card list to keep individual cards out of future sessions. If you want to work through the set from scratch, use the set's history-clearing option. Clearing history removes recorded progress for that set, so back up your library first if you want to keep it.</p>
+          <p>Use the exclusion controls in the card list to keep individual cards out of future sessions. If you want to work through the set from scratch, use the set's history-clearing option. Clearing history removes recorded progress for that set and ends its unfinished session. Excluded cards stay excluded. It can't be undone on its own: restoring an earlier backup replaces your whole library, not just one set.</p>
         </details>
         <details>
           <summary>Can I use my sets on another device?</summary>
