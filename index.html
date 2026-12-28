@@ -1,42 +1,209 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cards support</title>
-<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:40rem;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.7rem}nav{margin-top:2.5rem}h2{font-size:1.25rem;margin-top:2rem}li{margin:.3rem 0}pre{overflow-x:auto;padding:12px;border-radius:8px;background:rgba(127,127,127,.12)}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid rgba(127,127,127,.3)}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#6cb4ff}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Help with Cards, including creating and importing sets, using card gestures, managing progress, and backing up your library.">
+  <title>Cards Support</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>Cards support</h1>
-<p>Flexible enough to study with flashcards, play trivia or get a conversation going.</p>
-<p>Questions or problems: <a href="mailto:mcleodappworks@gmail.com">mcleodappworks@gmail.com</a></p>
-<h2>Sets and cards</h2>
-<p>A set is a group of cards on one theme, such as trivia or dinner conversation. Get sample sets, write your own, or add one from GitHub or a file.</p>
-<p>There are three types of card:</p>
-<ul><li><strong>Prompts.</strong> A question or topic to talk about, with no set answer.</li><li><strong>Answers.</strong> A question with an answer on the back. Tap to flip.</li><li><strong>Visual.</strong> A card with a picture, such as a flag or a landmark.</li></ul>
-<h2>Using your cards</h2>
-<p>Open a set and choose how to view it.</p>
-<ul><li><strong>In order</strong> or <strong>Shuffle</strong> shows one card at a time.</li><li><strong>View card list</strong> shows every card, so you can jump straight to the one you want. From any card in the list, you can carry on in card view.</li><li><strong>Next session</strong> lets you pick categories, limit the number of cards, or return to the ones you got wrong.</li></ul>
-<p>Cards remembers your progress between sessions. Choose <strong>Resume</strong> to pick up where you left off.</p>
-<h2>Swiping</h2>
-<table><tr><th>Swipe</th><th>Cards with an answer</th><th>Prompts</th></tr><tr><td>Right</td><td>Correct</td><td>Asked</td></tr><tr><td>Left</td><td>Incorrect</td><td>Skip</td></tr><tr><td>Up</td><td>Skip</td><td></td></tr><tr><td>Down</td><td>Save for later</td><td>Save for later</td></tr></table>
-<p>Tap to flip. <strong>Undo</strong> takes back the last swipe, and every action is also under the ⋯ button. If you would rather not swipe, turn on <strong>Show action buttons</strong> in Settings.</p>
-<h2>Making your own set</h2>
-<p>Tap <strong>+</strong>, then <strong>Make my own set</strong>. Already have a list of questions? Choose <strong>Paste cards</strong>, with or without answers.</p>
-<p>Put one card on each line. Separate the parts with a pipe: |</p>
-<pre>question
-question | answer
-question | answer | explanation</pre>
-<p>Only the question is required. A line starting with # sets the category for the cards below it. Text between ** and ** is shown in bold. On most iPhone keyboards, the pipe is under 123, then #+=.</p>
-<p><strong>Using an AI assistant.</strong> Choose <strong>How to add cards</strong>, then <strong>Copy instructions</strong>. Paste them into the assistant and add your topic at the end. Check the facts it gives you.</p>
-<h2>Adding and sharing sets</h2>
-<p>Tap <strong>+</strong> and choose <strong>Sample sets</strong>, <strong>From GitHub</strong> (paste the repository link) or <strong>From a file</strong>.</p>
-<p>A set you added from GitHub can check for updates, either when you ask or automatically. You can share a set as a file. Sharing a set does not include your history.</p>
-<h2>Your data</h2>
-<p><strong>Moving to a new phone.</strong> In Settings, choose <strong>Make backup</strong> and save the file somewhere you can reach. On the new phone, choose <strong>Restore from backup</strong>. Restoring replaces what is there. A backup holds your history, so keep it private.</p>
-<p><strong>Syncing.</strong> Cards does not sync between devices yet. Use a backup to move your library.</p>
-<h2>Contact</h2>
-<p>Still stuck, or found a mistake in a card? Email <a href="mailto:mcleodappworks@gmail.com">mcleodappworks@gmail.com</a></p>
-<nav><a href="privacy.html">Privacy policy</a></nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html">Cards</a>
+      <nav aria-label="Site navigation">
+        <a href="index.html" aria-current="page">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <div class="hero">
+      <h1>Cards Support</h1>
+      <p class="intro">Help with using Cards, making your own sets and keeping track of your progress.</p>
+      <div class="contact-panel">
+        <div>
+          <h2>Need a hand?</h2>
+          <p><a href="mailto:mcleodappworks@gmail.com">mcleodappworks@gmail.com</a></p>
+        </div>
+        <a class="primary-link" href="mailto:mcleodappworks@gmail.com">Email support</a>
+      </div>
+    </div>
+
+    <nav class="contents" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#working-through-a-set">Working through a set</a></li>
+        <li><a href="#gestures">Card gestures and controls</a></li>
+        <li><a href="#creating-cards">Creating your own cards</a></li>
+        <li><a href="#adding-and-sharing">Adding, updating and sharing sets</a></li>
+        <li><a href="#backup">Backing up and restoring your cards</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </nav>
+
+    <section id="getting-started">
+      <h2>Getting started</h2>
+      <p>Cards organizes your flashcards into sets. A set can be a collection of geography questions, trivia for game night, conversation starters, or anything else you want to learn or talk about.</p>
+      <ul>
+        <li><strong>Conversation prompts</strong> have no right or wrong answer.</li>
+        <li><strong>Cards with answers</strong> can be flipped to reveal an answer and, when provided, an explanation.</li>
+      </ul>
+      <p>Both types of card can include pictures, such as an animal you are trying to identify. You can start with a sample set, make your own, or import one from GitHub or a file.</p>
+    </section>
+
+    <section id="working-through-a-set">
+      <h2>Working through a set</h2>
+      <p>Open a set and choose how you want to use it.</p>
+      <ul>
+        <li><strong>In order</strong> or <strong>Shuffle</strong> takes you through cards one at a time.</li>
+        <li><strong>View card list</strong> lets you browse the whole set, find a particular card and jump back into card view.</li>
+        <li><strong>Next session</strong> lets you choose the categories, limit the number of cards, or revisit questions you previously answered incorrectly.</li>
+      </ul>
+      <p>Your progress is saved as you go. Choose <strong>Resume</strong> to continue an unfinished session. Conversation prompts keep track of which questions you have asked without assigning a score.</p>
+      <p>If there is a card you don't want in future sessions, use the exclusion controls in the card list. Excluded cards remain in the set and can be included again later.</p>
+    </section>
+
+    <section id="gestures">
+      <h2>Card gestures and controls</h2>
+      <p>Tap a card to flip it when it has a back. Use swipes to record a result or move on.</p>
+      <table>
+        <caption class="sr-only">Swipe actions by card type</caption>
+        <thead>
+          <tr><th scope="col">Swipe</th><th scope="col">Cards with an answer</th><th scope="col">Prompts</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Right</th><td>Correct</td><td>Asked</td></tr>
+          <tr><th scope="row">Left</th><td>Incorrect</td><td>Skip</td></tr>
+          <tr><th scope="row">Up</th><td>Skip</td><td>Not used</td></tr>
+          <tr><th scope="row">Down</th><td>Save for later</td><td>Save for later</td></tr>
+        </tbody>
+      </table>
+      <p>Use <strong>Undo</strong> to take back your last swipe. The actions are also available from the <strong>⋯</strong> menu. If you prefer tapping to swiping, turn on <strong>Show action buttons</strong> in Settings.</p>
+    </section>
+
+    <section id="creating-cards">
+      <h2>Creating your own cards</h2>
+      <p>Tap <strong>+</strong>, then <strong>Make my own set</strong>. If you already have a list of questions, choose <strong>Paste cards</strong>. A personal set can include questions with or without answers.</p>
+      <h3>Try a sample list</h3>
+      <p>Copy this example into the app and give the set a name.</p>
+      <div class="example">
+        <div class="example-toolbar">
+          <button id="copy-example" type="button" hidden>Copy example</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <pre id="card-example"># Geography
+What is the capital of France? | Paris
+What is the largest ocean? | Pacific Ocean | It covers more than 30% of Earth's surface.
+
+# Conversation
+What's the best trip you've ever taken?
+What skill would you love to learn?</pre>
+      </div>
+      <h3>How to format your list</h3>
+      <ul>
+        <li>Put one card on each line.</li>
+        <li>Use a vertical bar (<code>|</code>) to separate a question from its answer. Add a second bar before an optional explanation.</li>
+        <li>For a conversation prompt, enter the question without a bar or answer.</li>
+        <li>Use <code>#</code> at the beginning of a line to name a category. Cards before the first heading are uncategorized.</li>
+        <li>Use <code>\|</code> for a literal pipe and <code>\\</code> for a literal backslash within a card. Blank lines are ignored.</li>
+        <li>Put text between two pairs of asterisks, such as <code>**important**</code>, to display it in bold.</li>
+      </ul>
+      <p>On most iPhone keyboards, you can find the pipe by tapping <strong>123</strong>, then <strong>#+=</strong>. Review the parsed cards before saving the set.</p>
+      <h3>Use an AI assistant</h3>
+      <p>Choose <strong>How to add cards</strong>, then <strong>Copy instructions</strong>. Paste the instructions into your AI assistant and tell it the topic, audience and number of cards you want. Check the questions, answers and explanations before using the set.</p>
+    </section>
+
+    <section id="adding-and-sharing">
+      <h2>Adding, updating and sharing sets</h2>
+      <p>Tap <strong>+</strong> and choose one of these options:</p>
+      <ul>
+        <li><strong>Sample sets:</strong> Choose sets from the app's collection.</li>
+        <li><strong>From GitHub:</strong> Paste the URL of a public repository containing compatible card sets. The <a href="https://github.com/mcleodm3/flashcard-sets">sample sets repository</a> includes examples and authoring instructions.</li>
+        <li><strong>From a file:</strong> Open a compatible card-set file or ZIP package from Files.</li>
+      </ul>
+      <h3>Updating a set</h3>
+      <p>Sets imported from GitHub can be checked for updates manually or automatically. Each set has its own version, so changes to one set don't require updating the others.</p>
+      <h3>Sharing a set</h3>
+      <p>Share a set as a file for someone else to import. The file contains the cards and their required images, but not your personal session history.</p>
+    </section>
+
+    <section id="backup">
+      <h2>Backing up and restoring your cards</h2>
+      <p>Cards does not currently sync between devices. Use a backup to move your library to another device or keep a copy of your progress.</p>
+      <ol class="steps">
+        <li>On the original device, open Settings and choose <strong>Make backup</strong>.</li>
+        <li>Save the backup somewhere you can access from the other device, such as Files.</li>
+        <li>On the other device, open Cards and choose <strong>Restore from backup</strong>.</li>
+      </ol>
+      <aside class="notice" aria-label="Important backup information">
+        <strong>Before restoring:</strong> A restore replaces the library already on the device. Make a backup of that library first if you want to keep it. Backups include personal history, so store them somewhere private.
+      </aside>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <div class="faq">
+        <details>
+          <summary>Why won't my pasted cards import?</summary>
+          <p>Check that each card occupies one line and that a question with a separator also has an answer. Use at most two unescaped pipes per card. Review the preview and correct any formatting errors before saving.</p>
+        </details>
+        <details>
+          <summary>Why won't a set from GitHub or a file import?</summary>
+          <p>Check that the repository is public, the link is a repository URL, and its manifests and image files follow the <a href="https://github.com/mcleodm3/flashcard-sets/blob/main/CONTENT_STANDARD.md">card-set format</a>. If the set contains images, a local file import needs the accompanying assets. A missing, oversized or unsupported file can prevent an import.</p>
+        </details>
+        <details>
+          <summary>Why aren't changes to a published set appearing?</summary>
+          <p>Check that the publisher has increased the set's content version and that the updated set is still available at its source. Request an update from the imported set. Personal sets created in the app do not have a GitHub source.</p>
+        </details>
+        <details>
+          <summary>Can I revisit questions I got wrong?</summary>
+          <p>Open the set and use <strong>Next session</strong> to select previously incorrect cards.</p>
+        </details>
+        <details>
+          <summary>Can I hide cards or start over?</summary>
+          <p>Use the exclusion controls in the card list to keep individual cards out of future sessions. If you want to work through the set from scratch, use the set's history-clearing option. Clearing history removes recorded progress for that set, so back up your library first if you want to keep it.</p>
+        </details>
+        <details>
+          <summary>Can I use my sets on another device?</summary>
+          <p>Automatic device sync is not available yet. Use <a href="#backup">backup and restore</a> to transfer your library.</p>
+        </details>
+        <details>
+          <summary>How do I report an incorrect answer or a problem with the app?</summary>
+          <p>Email <a href="mailto:mcleodappworks@gmail.com">mcleodappworks@gmail.com</a>. For a card, include the set name, the question and what seems incorrect. For an app issue, describe what you were doing, what happened, and your app and iOS versions if you know them. Screenshots can help, but remove any private information first.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in touch</h2>
+      <p>Have a question, found a bug or spotted an incorrect answer? Email <a href="mailto:mcleodappworks@gmail.com">mcleodappworks@gmail.com</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>McLeod Appworks</span>
+      <a href="privacy.html">Privacy policy</a>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const button = document.getElementById('copy-example');
+      const example = document.getElementById('card-example');
+      const status = document.getElementById('copy-status');
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(example.textContent);
+          status.textContent = 'Copied.';
+        } catch {
+          status.textContent = 'Select and copy the example text manually.';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
