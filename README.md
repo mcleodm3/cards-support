@@ -1,3 +1,3 @@
-# Cards support pages
+# Curio Cards support pages
 
-Support and privacy pages for the Cards app.
+Support and privacy pages for the Curio Cards app.
